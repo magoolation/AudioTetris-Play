@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101325" />
+    <title>AudioTetris · Acordes em queda</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./note.svg" />
+    <script type="module" crossorigin src="./assets/index-u0n78s4l.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B17XLc76.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="./note.svg" alt="" width="42" />
+        <h1>Audio<span>Tetris</span></h1>
+        <button id="help">Ajuda · H</button>
+      </header>
+      <div class="layout">
+        <section id="panel" aria-label="Partida">
+          <div class="metrics">
+            <div>Pontos<strong id="score">0</strong></div>
+            <div>Nível<strong id="level">1</strong></div>
+            <div>Recorde<strong id="best">0</strong></div>
+          </div>
+          <form id="setup">
+            <h2>Forme acordes</h2>
+            <p>
+              Junte notas pelos lados, em qualquer ordem. Experimente empilhar
+              Dó, Mi e Sol no fácil.
+            </p>
+            <label
+              >Dificuldade<select id="mode">
+                <option value="easy">Fácil · 3 notas</option>
+                <option value="normal">Normal · 4 notas</option>
+                <option value="hard">Difícil · 4 notas</option>
+              </select></label
+            >
+            <label>Tom maior<select id="root"></select></label>
+            <label
+              ><input type="checkbox" id="chromatic" /> Cromático · 12
+              colunas</label
+            >
+            <label><input type="checkbox" id="zen" /> Zen · queda manual</label>
+            <button class="primary" type="submit">Jogar · Enter</button>
+          </form>
+          <div id="controls" hidden>
+            <div class="pair">
+              Atual <strong id="now"></strong> Próxima
+              <strong id="next"></strong>
+            </div>
+            <div id="pad">
+              <button data-key="arrowleft" aria-label="Esquerda">←</button
+              ><button data-key="arrowdown" aria-label="Descer">↓</button
+              ><button data-key="arrowright" aria-label="Direita">→</button>
+              <button class="primary" data-key=" ">Soltar · Espaço</button>
+              <button data-key="n">Nota</button
+              ><button data-key="b">Abaixo</button
+              ><button data-key="f">Dica</button
+              ><button data-key="g">Destino</button
+              ><button data-key="l">Linhas</button
+              ><button data-key="t">Tempo</button
+              ><button class="primary" data-key="r">
+                Último resultado · R
+              </button>
+            </div>
+            <button id="pause" data-key="p">Pausar · P</button
+            ><button id="exit">Menu</button>
+          </div>
+          <p id="message" role="status" aria-atomic="true">
+            Enter para jogar. H para ouvir as instruções.
+          </p>
+          <label
+            >Orientação<select id="voice">
+              <option value="reader">Leitor de tela</option>
+              <option value="speech">Voz do jogo</option>
+              <option value="text">Só texto</option>
+            </select></label
+          >
+          <label
+            >Som<input
+              type="range"
+              id="volume"
+              min="0"
+              max="100"
+              value="55"
+              aria-label="Volume musical"
+          /></label>
+        </section>
+        <section
+          id="field"
+          tabindex="0"
+          role="application"
+          aria-label="Tabuleiro musical. H para ajuda, N para posição e nota, números para consultar colunas."
+        >
+          <div id="board" aria-hidden="true"></div>
+          <div id="columns"></div>
+        </section>
+      </div>
+      <dialog id="guide" aria-labelledby="title">
+        <h2 id="title">Como jogar</h2>
+        <p id="intro">
+          Use as setas laterais para mover, para baixo para descer e espaço para
+          soltar. Junte três notas no fácil ou quatro nos demais modos, ligadas
+          pelos lados. Valem acordes e repetições de três notas iguais, quatro
+          no difícil. Se o centro encher, a partida termina.
+        </p>
+        <p>
+          Para treinar, marque Zen antes de jogar. O som acompanha a coluna em
+          estéreo. O contorno pontilhado mostra o destino. Use F para descobrir
+          onde pontuar.
+        </p>
+        <p>
+          R repete o último resultado. N ou Y informa nota e posição. B lê as
+          três notas abaixo. G prevê a queda. L lê as três linhas inferiores.
+          Use 1 a 9, 0, - e = para consultar colunas da base ao topo. S informa
+          pontos e T informa tempo.
+        </p>
+        <p>
+          P pausa ou retoma. Q silencia a música. V e Shift+V ajustam o volume.
+          Tab percorre controles. Para jogar com leitor de tela, use o modo de
+          foco no tabuleiro. Esc fecha a ajuda ou pausa.
+        </p>
+        <form method="dialog">
+          <button class="primary">Fechar ajuda</button>
+        </form>
+      </dialog>
+    </main>
+  </body>
+</html>
