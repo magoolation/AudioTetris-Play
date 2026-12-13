@@ -1,5 +1,5 @@
 const prefix = 'audio-' + self.registration.scope
-const version = prefix + '-c1ddc6204d6fe3c1'
+const version = prefix + '-45daf97e1c456b6f'
 self.oninstall = (e) =>
   e.waitUntil(
     (async () => {

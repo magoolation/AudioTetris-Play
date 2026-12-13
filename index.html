@@ -5,17 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101325" />
     <title>AudioTetris · Acordes em queda</title>
+    <link rel="preload" as="image" href="./assets/hall-CYV4ssAa.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./note.svg" />
-    <script type="module" crossorigin src="./assets/index-Cl6GrwWe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BJPAo6k4.css">
+    <script type="module" crossorigin src="./assets/index-gU32MYVc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DXzHWnTY.css">
   </head>
   <body>
+    <div id="hall" aria-hidden="true">
+      <div id="lights"></div>
+      <div id="orchestra"></div>
+    </div>
     <main>
       <header>
-        <img src="./note.svg" alt="" width="42" />
+        <span class="mark" aria-hidden="true">♫</span>
         <h1>Audio<span>Tetris</span></h1>
-        <button id="check">Testar som</button
+        <button id="check"><span aria-hidden="true">♬</span> Testar som</button
         ><button id="help">Ajuda · H</button>
       </header>
       <div class="layout">
@@ -32,10 +37,10 @@
             aria-label="Avanço de nível"
           ></progress>
           <form id="setup">
-            <h2>Toque de ouvido</h2>
+            <h2>Acordes em queda</h2>
             <p>
-              Ouça a nota a cada passo. Junte Dó, Mi e Sol pelos lados no fácil.
-              Dois pulsos avisam que o chão está perto.
+              Ouça cada passo. No fácil, junte Dó, Mi e Sol pelos lados. Dois
+              pulsos avisam que o chão está perto.
             </p>
             <label
               >Partida<select id="game">
@@ -57,7 +62,9 @@
               colunas</label
             >
             <label><input type="checkbox" id="zen" /> Zen · queda manual</label>
-            <button class="primary" type="submit">Jogar · Enter</button>
+            <button class="primary" type="submit">
+              <span aria-hidden="true">▶</span> Jogar <kbd>Enter</kbd>
+            </button>
           </form>
           <div id="controls" hidden>
             <div id="goal"></div>
@@ -79,16 +86,19 @@
               ><button data-key="g">Destino</button
               ><button data-key="l">Linhas</button
               ><button data-key="t">Tempo</button
-              ><button class="primary" data-key="r">
-                Último resultado · R
-              </button>
+              ><button data-key="r">Último resultado · R</button>
             </div>
-            <button id="pause" data-key="p">Pausar · P</button
-            ><button id="exit">Menu</button>
+            <div class="actions">
+              <button id="pause" data-key="p">Pausar · P</button
+              ><button id="exit">Menu</button>
+            </div>
           </div>
-          <p id="message" role="status" aria-atomic="true">
-            Enter para jogar. H para ouvir as instruções.
-          </p>
+          <div id="history">
+            <small aria-hidden="true">Último anúncio</small>
+            <p id="message" role="status" aria-atomic="true">
+              Enter para jogar. H para ouvir as instruções.
+            </p>
+          </div>
           <label
             >Orientação<select id="voice">
               <option value="reader">Leitor de tela</option>
@@ -125,8 +135,12 @@
         >
           <div id="scene" aria-hidden="true">
             <div id="bars"></div>
-            <strong id="stage">Estúdio</strong
+            <span id="mobileScore"></span> <strong id="stage">Estúdio</strong
             ><span id="distance">7 colunas</span>
+          </div>
+          <div id="act" aria-hidden="true">
+            <small>Concerto celeste</small><strong id="chapter">Prelúdio</strong
+            ><span id="motif">♪</span>
           </div>
           <div id="board" aria-hidden="true"></div>
           <div id="columns"></div>
@@ -134,6 +148,10 @@
       </div>
       <dialog id="guide" aria-labelledby="title">
         <h2 id="title">Como jogar</h2>
+        <p>
+          O Concerto Celeste começa no Prelúdio. A cada dois níveis, a luz do
+          palco muda até a Apoteose no nível 9.
+        </p>
         <p id="intro">
           Um eco agudo ao mudar de coluna indica uma combinação possível. A
           repete a nota sem fala. U toca a próxima. B toca a nota atual e até
