@@ -7,15 +7,16 @@
     <title>AudioTetris · Acordes em queda</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./note.svg" />
-    <script type="module" crossorigin src="./assets/index-u0n78s4l.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B17XLc76.css">
+    <script type="module" crossorigin src="./assets/index-Cl6GrwWe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BJPAo6k4.css">
   </head>
   <body>
     <main>
       <header>
         <img src="./note.svg" alt="" width="42" />
         <h1>Audio<span>Tetris</span></h1>
-        <button id="help">Ajuda · H</button>
+        <button id="check">Testar som</button
+        ><button id="help">Ajuda · H</button>
       </header>
       <div class="layout">
         <section id="panel" aria-label="Partida">
@@ -24,13 +25,26 @@
             <div>Nível<strong id="level">1</strong></div>
             <div>Recorde<strong id="best">0</strong></div>
           </div>
+          <progress
+            id="progress"
+            max="400"
+            value="0"
+            aria-label="Avanço de nível"
+          ></progress>
           <form id="setup">
-            <h2>Forme acordes</h2>
+            <h2>Toque de ouvido</h2>
             <p>
-              Junte notas pelos lados, em qualquer ordem. Experimente empilhar
-              Dó, Mi e Sol no fácil.
+              Ouça a nota a cada passo. Junte Dó, Mi e Sol pelos lados no fácil.
+              Dois pulsos avisam que o chão está perto.
             </p>
             <label
+              >Partida<select id="game">
+                <option value="classic">Livre</option>
+                <option value="rush">Desafio · 30 notas</option>
+                <option value="ear">De ouvido</option>
+              </select></label
+            ><small id="rules"></small
+            ><label
               >Dificuldade<select id="mode">
                 <option value="easy">Fácil · 3 notas</option>
                 <option value="normal">Normal · 4 notas</option>
@@ -46,6 +60,7 @@
             <button class="primary" type="submit">Jogar · Enter</button>
           </form>
           <div id="controls" hidden>
+            <div id="goal"></div>
             <div class="pair">
               Atual <strong id="now"></strong> Próxima
               <strong id="next"></strong>
@@ -55,7 +70,10 @@
               ><button data-key="arrowdown" aria-label="Descer">↓</button
               ><button data-key="arrowright" aria-label="Direita">→</button>
               <button class="primary" data-key=" ">Soltar · Espaço</button>
-              <button data-key="n">Nota</button
+              <button data-key="a">Ouvir</button
+              ><button data-key="u">Próxima</button
+              ><button data-key="d">Acorde</button
+              ><button data-key="n">Nota</button
               ><button data-key="b">Abaixo</button
               ><button data-key="f">Dica</button
               ><button data-key="g">Destino</button
@@ -79,14 +97,25 @@
             </select></label
           >
           <label
-            >Som<input
+            >Som <output id="amount" for="volume"></output
+            ><input
               type="range"
               id="volume"
               min="0"
               max="100"
-              value="55"
+              value="75"
               aria-label="Volume musical"
           /></label>
+          <label
+            >Trilha<input
+              id="music"
+              type="range"
+              min="0"
+              max="100"
+              value="18"
+              aria-label="Volume da trilha"
+          /></label>
+          <p id="warning" role="alert"></p>
         </section>
         <section
           id="field"
@@ -94,6 +123,11 @@
           role="application"
           aria-label="Tabuleiro musical. H para ajuda, N para posição e nota, números para consultar colunas."
         >
+          <div id="scene" aria-hidden="true">
+            <div id="bars"></div>
+            <strong id="stage">Estúdio</strong
+            ><span id="distance">7 colunas</span>
+          </div>
           <div id="board" aria-hidden="true"></div>
           <div id="columns"></div>
         </section>
@@ -101,6 +135,14 @@
       <dialog id="guide" aria-labelledby="title">
         <h2 id="title">Como jogar</h2>
         <p id="intro">
+          Um eco agudo ao mudar de coluna indica uma combinação possível. A
+          repete a nota sem fala. U toca a próxima. B toca a nota atual e até
+          três abaixo, em sequência. D toca a combinação prevista ou as notas da
+          coluna juntas. Dois pulsos indicam de uma a três casas livres, três
+          indicam o pouso iminente. M liga ou desliga a trilha na queda
+          automática. No modo De ouvido, N revela a nota.
+        </p>
+        <p>
           Use as setas laterais para mover, para baixo para descer e espaço para
           soltar. Junte três notas no fácil ou quatro nos demais modos, ligadas
           pelos lados. Valem acordes e repetições de três notas iguais, quatro
